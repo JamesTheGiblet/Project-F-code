@@ -1,64 +1,73 @@
 # FluxCode
 
-**Next-Generation 3D Printing Programming Language**
+A Better Way to Control Your Printer
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Status: Research](https://img.shields.io/badge/Status-Research-orange.svg)]()
+Overview
 
-## Overview
+FluxCode is a programming language for 3D printing designed to fix the core problems with G-code. By introducing event-driven architecture, parallel execution, and direct syntax, FluxCode enables faster printing, higher quality, and more complex multi-material builds.
 
-FluxCode is a revolutionary 3D printing programming language designed to overcome the fundamental limitations of G-code and existing sequential command systems. By introducing event-driven architecture, parallel execution, and declarative syntax, FluxCode enables faster printing, higher quality outputs, and more complex multi-material designs.
+The Problem with G-Code
 
-## The Problem with Current Systems
+Traditional G-code is stupid for a few simple reasons:
 
-Traditional G-code suffers from several critical limitations:
-- **Sequential execution** creates unnecessary pauses and delays
-- **Rigid command structure** prevents real-time optimization
-- **Hardware-specific dialects** limit portability
-- **No built-in intelligence** for adaptive printing
-- **Poor support** for complex multi-material workflows
+    Sequential commands cause unnecessary delays
 
-Even newer approaches like T-code, while innovative, still operate within fundamentally command-driven paradigms.
+    Rigid code structure makes real-time changes impossible
 
-## FluxCode Philosophy
+    Hardware-specific dialects mean your code isn't portable
 
-FluxCode reimagines 3D printing control through three core principles:
+    No built-in intelligence to fix issues on the fly
 
-### 1. Event-Driven Architecture
-Actions are triggered by conditions (time, position, temperature, sensor feedback) rather than rigid command sequences, enabling true parallel processing and real-time adaptation.
+    Poor support for complex multi-material workflows
 
-### 2. Declarative Intent
-Express *what* you want to achieve, not *how* to achieve it. Let the system optimize the execution path.
+Even newer stuff like T-code is just a better version of the same old, command-driven system.
 
-### 3. Hardware Abstraction
-Write once, print anywhere. FluxCode abstracts hardware differences through a unified interface layer.
+FluxCode Philosophy
 
-## Key Features
+FluxCode rethinks how you control your 3D printer with three core principles:
 
-### 🚀 Parallel Execution
-Multiple subsystems operate independently with intelligent synchronization:
-```flux
+1. Event-Driven
+
+Actions are triggered by what's happening (time, position, temperature, sensor data), not by a set of rigid commands. This enables true parallel processing and real-time adaptation.
+
+2. Declarative
+
+Just tell it what you want. The system figures out the best way to do it.
+
+3. Hardware Abstraction
+
+Write your code once, and it should work on any machine. FluxCode handles the hardware differences through a single interface layer.
+
+Key Features
+
+🚀 Parallel Execution
+
+Multiple systems run at once with intelligent synchronization:
+Code snippet
+
 parallel {
   motion: follow_path(toolpath_layer_1)
   thermal: maintain_temp(nozzle=210°C, bed=60°C)
   material: adjust_flow(rate=dynamic_based_on_geometry)
   cooling: fan_speed(auto_based_on_layer_time)
 }
-```
 
-### 🧠 Adaptive Intelligence
-Real-time adjustments based on sensor feedback and print conditions:
-```flux
+🧠 Adaptive Intelligence
+
+Real-time adjustments based on sensor feedback:
+Code snippet
+
 if (layer_adhesion < threshold) {
   adjust_temp(nozzle: +5°C)
   reduce_speed(20%)
   increase_bed_temp(2°C)
 }
-```
 
-### 🎯 Declarative Syntax
-Express printing intent at a high level:
-```flux
+🎯 Declarative Syntax
+
+Express what you're trying to do in plain English:
+Code snippet
+
 region "infill" {
   geometry: load("model.stl").slice(layer=5).infill_areas
   material: PLA
@@ -66,41 +75,46 @@ region "infill" {
   pattern: gyroid
   optimize_for: speed
 }
-```
 
-### 🔧 Hardware Abstraction
-```flux
+🔧 Hardware Abstraction
+
+Code snippet
+
 printer {
-  type: "cartesian" // System adapts commands automatically
+  type: "cartesian" // System figures out the commands automatically
   extruders: [
     { material: "PLA", diameter: 0.4mm },
     { material: "PETG", diameter: 0.4mm }
   ]
   sensors: ["bed_level", "filament_runout", "thermal"]
 }
-```
 
-### 📊 Built-in Analytics
-```flux
+📊 Built-in Analytics
+
+Code snippet
+
 monitor {
   layer_time: track_and_optimize
   material_usage: log_per_extruder
   quality_metrics: ["layer_adhesion", "dimensional_accuracy"]
 }
-```
 
-## Architecture
+Architecture
 
-FluxCode consists of four main components:
+FluxCode has four main parts:
 
-1. **Parser/Compiler** - Converts FluxCode to optimized execution plans
-2. **Runtime Engine** - Manages parallel execution and event handling
-3. **Hardware Abstraction Layer** - Translates abstract operations to printer-specific commands
-4. **Analytics & Feedback System** - Collects data and enables adaptive behavior
+    Parser/Compiler - Turns FluxCode into optimized execution plans
 
-## Sample FluxCode Program
+    Runtime Engine - Manages the parallel execution and events
 
-```flux
+    Hardware Abstraction Layer - Translates the code to printer-specific commands
+
+    Analytics & Feedback System - Collects data and enables the adaptive stuff
+
+Sample FluxCode Program
+
+Code snippet
+
 # Multi-material phone case with embedded electronics
 print "smartphone_case_v2" {
   
@@ -173,71 +187,99 @@ print "smartphone_case_v2" {
     }
   }
 }
-```
 
-## Roadmap
+Roadmap
 
-### Phase 1: Core Language (Current)
-- [ ] Language specification and grammar
-- [ ] Basic parser implementation
-- [ ] Hardware abstraction layer design
+Phase 1: Core Language (Current)
 
-### Phase 2: Reference Implementation
-- [ ] Runtime engine development
-- [ ] Integration with popular firmware (Marlin, Klipper)
-- [ ] Basic slicer plugin
+    [x] Language spec
 
-### Phase 3: Advanced Features
-- [ ] Machine learning integration for adaptive printing
-- [ ] Cloud-based optimization
-- [ ] Advanced multi-material support
+    [x] Basic parser
 
-### Phase 4: Ecosystem
-- [ ] Slicer integrations (PrusaSlicer, Cura, Bambu Studio)
-- [ ] Community tooling and libraries
-- [ ] Hardware manufacturer partnerships
+    [x] Hardware layer design
 
-## Contributing
+Phase 2: Building It Out
+
+    [ ] Runtime engine
+
+    [ ] Integration with popular firmware (Marlin, Klipper)
+
+    [ ] Basic slicer plugin
+
+Phase 3: Advanced Stuff
+
+    [ ] Machine learning for adaptive printing
+
+    [ ] Cloud-based optimization
+
+    [ ] Advanced multi-material support
+
+Phase 4: Making it Real
+
+    [ ] Slicer integrations (PrusaSlicer, Cura, Bambu Studio)
+
+    [ ] Community tools and libraries
+
+    [ ] Hardware manufacturer partnerships
+
+Contributing
 
 FluxCode is in early research and development. We welcome:
-- Language design feedback
-- Use case scenarios and requirements
-- Implementation ideas and prototypes
-- Testing with different printer configurations
 
-## Technical Specifications
+    Language design feedback
 
-### Minimum Requirements
-- Python 3.8+ for parser/compiler
-- 32MB RAM for runtime engine
-- Serial/USB communication capability
-- Compatible firmware (Marlin 2.0+, Klipper, or FluxCode-native)
+    Use cases and requirements
 
-### Supported Hardware
-- FDM/FFF printers (cartesian, CoreXY, delta)
-- Multi-extruder systems
-- Sensor-equipped printers
-- CNC mills (experimental)
+    Ideas and prototypes
 
-## License
+    Testing with different printers
 
-MIT License - see LICENSE file for details.
+Technical Specifications
 
-## Research & Citations
+Minimum Requirements
+
+    Python 3.8+
+
+    32MB RAM for runtime
+
+    Serial/USB capability
+
+    Compatible firmware (Marlin 2.0+, Klipper, or FluxCode-native)
+
+Supported Hardware
+
+    FDM/FFF printers
+
+    Multi-extruder systems
+
+    Sensor-equipped printers
+
+    CNC mills (experimental)
+
+License
+
+MIT License
+
+Research & Citations
 
 FluxCode builds upon research in:
-- Additive manufacturing process optimization
-- Real-time control systems
-- Event-driven programming paradigms
-- Hardware abstraction for manufacturing
 
-## Contact
+    Additive manufacturing
+
+    Real-time control
+
+    Event-driven programming
+
+    Hardware abstraction
+
+Contact
 
 For research collaboration or technical inquiries:
-- Issues: [GitHub Issues](https://github.com/fluxcode/fluxcode)
-- Discussions: [GitHub Discussions](https://github.com/fluxcode/fluxcode/discussions)
-- Email: research@fluxcode.org
 
----
+    Issues: GitHub Issues
 
-*"Printing is not about following commands—it's about achieving intent."*
+    Discussions: GitHub Discussions
+
+    Email: research@fluxcode.org
+
+"Printing is not about following commands—it's about achieving intent."
